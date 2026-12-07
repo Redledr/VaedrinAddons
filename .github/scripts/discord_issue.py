@@ -34,9 +34,21 @@ def clip(text: str, limit: int) -> str:
     return text
 
 
-def excerpt(text: str, limit: int = 600) -> str:
-    lines = [ln.strip() for ln in (text or "").splitlines() if ln.strip()]
-    return clip(" ".join(lines), limit)
+def excerpt(text: str, limit: int = 800) -> str:
+    # GitHub form bodies arrive as markdown with ### section headers.
+    # Flattening those onto one line would make Discord render the whole
+    # description as one giant heading, so turn headers into bold lines
+    # and keep the line structure instead.
+    out: list[str] = []
+    for raw in (text or "").splitlines():
+        line = raw.strip()
+        if line.startswith("#"):
+            line = f"**{line.lstrip('#').strip()}**"
+        if line or (out and out[-1]):
+            out.append(line)
+    while out and not out[-1]:
+        out.pop()
+    return clip("\n".join(out), limit)
 
 
 def build_embed(event: dict) -> dict | None:
