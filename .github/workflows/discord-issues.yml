@@ -1,0 +1,34 @@
+name: Discord issue activity
+
+# Posts tracker issue activity (opened / closed / reopened / comments) to
+# the #github-activity Discord channel as an embed, in the same family
+# style as the release announcer. Requires the DISCORD_WEBHOOK_GITHUB
+# repository secret (a Discord incoming webhook for that channel);
+# unset simply skips posting with a warning.
+
+on:
+  issues:
+    types: [opened, closed, reopened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Post to Discord
+        env:
+          DISCORD_WEBHOOK_GITHUB: ${{ secrets.DISCORD_WEBHOOK_GITHUB }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_GITHUB" ]; then
+            echo "DISCORD_WEBHOOK_GITHUB secret not set; skipping."
+            exit 0
+          fi
+          python3 .github/scripts/discord_issue.py --event "$EVENT_PATH"
