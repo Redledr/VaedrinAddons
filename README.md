@@ -51,7 +51,7 @@ channels remain visible to mods/admins only.
 4. **Please remove anything you don't want public first** — never post
    passwords, tokens, or webhook URLs.
 
-Quick questions are welcome on the [Discord server](https://discord.gg/ytmXFFsPcm)
+Quick questions are welcome on the [Discord server](https://discord.gg/KKjBR48JMf)
 (see `#support` there too).
 
 ## Feature requests
