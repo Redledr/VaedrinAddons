@@ -17,6 +17,29 @@ only tracks issues.
 - **Gearlink Forever** — guild craft and inspect.
   [CurseForge](https://www.curseforge.com/wow/addons/gearlink-forever)
 
+## Discord server
+
+The community Discord is the quick-help and announcements home; this
+tracker is the durable record for bugs and feature requests.
+
+**Start Here!**
+
+- `#welcome`, `#rules`, `#faq-and-setup` — start here
+- `#announcements` — short release posts
+- `#changelog` — full release notes
+
+**Community**
+
+- `#general` — main chat (text + voice)
+- `#support` — quick questions
+- `#github-activity` — mirrors issue activity from this tracker
+- `#wow-chat`, `#screenshots` — off-topic chat and your setups/finds
+
+Per-addon Discord categories were retired: bugs and feature requests
+belong on this tracker, release news lands in `#announcements` /
+`#changelog`, and quick questions go in `#support`. Archived per-addon
+channels remain visible to mods/admins only.
+
 ## Reporting a bug
 
 1. Pick the addon in the template and tell us the version (shown in the
@@ -29,7 +52,7 @@ only tracks issues.
    passwords, tokens, or webhook URLs.
 
 Quick questions are welcome on the [Discord server](https://discord.gg/ytmXFFsPcm)
-(see `#support` / `#bug-reports` there too).
+(see `#support` there too).
 
 ## Feature requests
 
