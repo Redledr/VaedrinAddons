@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a problem with a Vaedrin addon
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Addon
+      options:
+        - Pocket Notes
+        - Forage
+        - Cure Grid
+        - Milestones
+        - Pace
+        - Gearlink Forever
+        - Not sure / multiple
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Addon version
+      description: Shown in the add-on list in game (and in the debug log).
+      placeholder: e.g. 1.4.1
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did and what you saw. Exact error text helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps, as specific as you can. Leave blank if it happened once and you don't know why.
+  - type: textarea
+    id: debuglog
+    attributes:
+      label: Debug log (optional but very helpful)
+      description: >
+        Pocket Notes: /pndebug copy · Forage: /forage copy — open the
+        window, select all, copy, paste here in a code block. Please
+        remove anything you don't want public first.
+      render: text
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Screenshots, videos, related reports — optional.

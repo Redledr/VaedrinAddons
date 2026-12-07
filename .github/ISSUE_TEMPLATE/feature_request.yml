@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an improvement for a Vaedrin addon
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: addon
+    attributes:
+      label: Addon
+      options:
+        - Pocket Notes
+        - Forage
+        - Cure Grid
+        - Milestones
+        - Pace
+        - Gearlink Forever
+        - Not sure / multiple
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem you're trying to solve
+      description: "What can't you do today, or what is painful? e.g. \"No way to X while Y\"."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you'd like
+      description: Your proposed solution, if you have one. Alternatives also welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Mockups, examples from other addons, related issues — optional.
